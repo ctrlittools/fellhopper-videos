@@ -5,7 +5,7 @@
 <script>
 const $=i=>document.getElementById(i),KEY='vrtest-pass',tidy=s=>s.toLowerCase().replace(/[^a-z]+/g,' ').trim();
 async function open_(pass,quiet){$('b').disabled=true;$('m').textContent='Opening…';
-  try{const r=await fetch('d-f3a44a9937.bin');if(!r.ok)throw Error('load');const d=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(tidy(pass)),'PBKDF2',false,['deriveKey']);
+  try{const r=await fetch('d-dbe74eae4e.bin');if(!r.ok)throw Error('load');const d=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(tidy(pass)),'PBKDF2',false,['deriveKey']);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:1500000},k,{name:'AES-GCM',length:256},false,['decrypt']);let raw;
     try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},key,d.slice(28))}catch(e){throw Error('pass')}
     const html=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();try{localStorage.setItem(KEY,pass)}catch(e){}
